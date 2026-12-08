@@ -1,0 +1,5 @@
+#!/bin/sh
+# Deterministic Conventional Commits gate. The checker lives in this repository,
+# next to this hook, so a reset of ~/.claude or ~/.agents cannot break commits.
+# Activate once per clone: git config core.hooksPath .githooks
+exec python -I "$(dirname "$0")/check_commit.py" "$1"
